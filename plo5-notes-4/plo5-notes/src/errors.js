@@ -1,0 +1,111 @@
+export const ERRORS = [
+  // PREFLOP · OOP
+  { id: 1,  street: "Preflop", pos: "OOP", ctx: "General",  tag: "Rango",       text: "Defend demasiado amplio vs 3-bet IP — llama con manos de equity sucio que juegan mal multiway OOP." },
+  { id: 2,  street: "Preflop", pos: "OOP", ctx: "General",  tag: "Rango",       text: "Open-fold manos premium OOP por miedo al 3-bet, especialmente con AAxx/KKxx bloated." },
+  { id: 3,  street: "Preflop", pos: "OOP", ctx: "General",  tag: "Rango",       text: "Call 3-bet OOP con manos de un solo palo o pares medios sin conectores complementarios." },
+  { id: 4,  street: "Preflop", pos: "OOP", ctx: "General",  tag: "Sizing Tell", text: "Min-raise OOP con premium (AA/KK doble suited) buscando acción — patrón identificable." },
+  { id: 5,  street: "Preflop", pos: "OOP", ctx: "General",  tag: "Sizing Tell", text: "4-bet pot solo con AAxx — rango de 4-bet sin bluffs, siempre nutted." },
+  { id: 6,  street: "Preflop", pos: "OOP", ctx: "General",  tag: "Rango",       text: "Limp-call excesivo con manos especulativas débiles en vez de limp-fold o raise." },
+  // PREFLOP · IP
+  { id: 7,  street: "Preflop", pos: "IP",  ctx: "General",  tag: "Rango",       text: "3-bet muy polar IP — solo premium y bluffs obvios, sin valor medio en el rango." },
+  { id: 8,  street: "Preflop", pos: "IP",  ctx: "General",  tag: "Sizing Tell", text: "3-bet tamaño fijo IP sin importar la mano — mismo sizing con bluffs y nutz." },
+  { id: 9,  street: "Preflop", pos: "IP",  ctx: "General",  tag: "Sizing Tell", text: "3-bet sobresize IP (5x+) solo con AA — fácil de leer como AAxx." },
+  { id: 10, street: "Preflop", pos: "IP",  ctx: "General",  tag: "Rango",       text: "Call en vez de 3-bet con manos premium en BTN — pierde valor vs blinds débiles." },
+  // PREFLOP · Multiway
+  { id: 11, street: "Preflop", pos: "Multiway", ctx: "Multiway", tag: "Rango",  text: "Isolar con manos que juegan mal vs 2+ oponentes (sin doble suite, sin conectividad)." },
+  { id: 12, street: "Preflop", pos: "Multiway", ctx: "Multiway", tag: "Rango",  text: "Squeeze bluff sin bloqueadores relevantes (sin A, sin K en tableros de ese tipo)." },
+  { id: 13, street: "Preflop", pos: "Multiway", ctx: "Multiway", tag: "Rango",  text: "Call en posición tardía con manos que necesitan pots HU — equity invertida multiway." },
+  // FLOP · OOP · HU
+  { id: 14, street: "Flop",    pos: "OOP", ctx: "HU",       tag: "Frecuencia",  text: "C-bet OOP demasiado frecuente en tableros que favorecen el rango IP — over-bluff sin equity." },
+  { id: 15, street: "Flop",    pos: "OOP", ctx: "HU",       tag: "Frecuencia",  text: "Check-fold equity real (draw gordo) en flop seco — deja EV en la mesa." },
+  { id: 16, street: "Flop",    pos: "OOP", ctx: "HU",       tag: "Sizing Tell", text: "Donk-bet pequeño (25-33%) siempre con sets — donk chico OOP = mano hecha." },
+  { id: 17, street: "Flop",    pos: "OOP", ctx: "HU",       tag: "Sizing Tell", text: "Donk-pot solo con wrap + flush draw nut — sizing revela equity máximo, sin bluffs de ese tamaño." },
+  { id: 18, street: "Flop",    pos: "OOP", ctx: "HU",       tag: "Línea",       text: "Check-raise flop y luego check-fold turn cuando no mejora — c/r sin protección de rango." },
+  { id: 19, street: "Flop",    pos: "OOP", ctx: "HU",       tag: "Línea",       text: "Lead flop con flush draw OOP y abandona en turn brick — draw sin commitment correcto." },
+  { id: 20, street: "Flop",    pos: "OOP", ctx: "HU",       tag: "Frecuencia",  text: "Over-fold al c-bet IP en tableros coordinados — fold equity incorrecta vs draws marginales." },
+  // FLOP · OOP · Multiway
+  { id: 21, street: "Flop",    pos: "OOP", ctx: "Multiway", tag: "Frecuencia",  text: "C-bet flop multiway OOP con bluffs — % de bluff no ajustado al número de jugadores." },
+  { id: 22, street: "Flop",    pos: "OOP", ctx: "Multiway", tag: "Frecuencia",  text: "Check-call con draws marginales multiway — equity demasiado diluida con 2+ jugadores." },
+  { id: 23, street: "Flop",    pos: "OOP", ctx: "Multiway", tag: "Sizing Tell", text: "Donk grande (2/3+) multiway solo con draws fuertes — valor/draw fácil de separar por sizing." },
+  { id: 24, street: "Flop",    pos: "OOP", ctx: "Multiway", tag: "Línea",       text: "Juega sets medianos (88/77) como manos fuertes en flops muy húmedos multiway — equity sobrevalorada." },
+  // FLOP · IP · HU
+  { id: 25, street: "Flop",    pos: "IP",  ctx: "HU",       tag: "Frecuencia",  text: "C-bet 100% de rango IP en flops secos — apuesta manos sin equity para defender." },
+  { id: 26, street: "Flop",    pos: "IP",  ctx: "HU",       tag: "Sizing Tell", text: "C-bet grande (2/3+) solo con nutz IP — valor medio apuesta chico, premium apuesta grande. Rango invertido." },
+  { id: 27, street: "Flop",    pos: "IP",  ctx: "HU",       tag: "Sizing Tell", text: "C-bet pot IP solo con wrap + flush draw nut — draws medianos nunca llegan a c-bet pot." },
+  { id: 28, street: "Flop",    pos: "IP",  ctx: "HU",       tag: "Frecuencia",  text: "Check-atrás IP con manos de protección en tableros húmedos — regala cartas libres con mucha frecuencia." },
+  { id: 29, street: "Flop",    pos: "IP",  ctx: "HU",       tag: "Línea",       text: "Raise flop solo con nutz IP — rango de raise desbalanceado, nunca levanta con semi-bluffs." },
+  { id: 30, street: "Flop",    pos: "IP",  ctx: "HU",       tag: "Línea",       text: "Call donk-bet OOP y check turn con manos fuertes — juega pasivo IP, pierde valor." },
+  // FLOP · IP · Multiway
+  { id: 31, street: "Flop",    pos: "IP",  ctx: "Multiway", tag: "Frecuencia",  text: "C-bet multiway IP con frecuencia de HU — no ajusta % de apuesta al número de oponentes." },
+  { id: 32, street: "Flop",    pos: "IP",  ctx: "Multiway", tag: "Sizing Tell", text: "C-bet chico (1/4-1/3) multiway solo con sets — exploitable en tableros húmedos vs 2 oponentes." },
+  { id: 33, street: "Flop",    pos: "IP",  ctx: "Multiway", tag: "Línea",       text: "Raise c-bet multiway IP con bluff — frecuencia de raise bluff no calibrada al spot multiway." },
+  // TURN · OOP · HU
+  { id: 34, street: "Turn",    pos: "OOP", ctx: "HU",       tag: "Sizing Tell", text: "Lead turn chico (1/3) siempre con dos pares — sizing revela exactamente two pair, no más." },
+  { id: 35, street: "Turn",    pos: "OOP", ctx: "HU",       tag: "Sizing Tell", text: "Check-raise pot en turn solo cuando completa flush — c/r turn = flush hecho, nunca semi-bluff." },
+  { id: 36, street: "Turn",    pos: "OOP", ctx: "HU",       tag: "Frecuencia",  text: "Barrel turn OOP con draws que no mejoraron — sigue apostando sin equity adicional." },
+  { id: 37, street: "Turn",    pos: "OOP", ctx: "HU",       tag: "Línea",       text: "Check-call turn con segunda mejor mano y check river — patrón de mano mediocre OOP." },
+  { id: 38, street: "Turn",    pos: "OOP", ctx: "HU",       tag: "Línea",       text: "Lead turn tras check flop siempre con nutz — lead turn OOP = nuts, nunca bluff." },
+  { id: 39, street: "Turn",    pos: "OOP", ctx: "HU",       tag: "Frecuencia",  text: "Over-fold turn cuando IP apuesta grande — fold equity demasiado alta vs 2/3+ en turn." },
+  // TURN · OOP · Multiway
+  { id: 40, street: "Turn",    pos: "OOP", ctx: "Multiway", tag: "Frecuencia",  text: "Continua barrelando multiway OOP en turn con draws medianos — stack-off equity no justifica la línea." },
+  { id: 41, street: "Turn",    pos: "OOP", ctx: "Multiway", tag: "Sizing Tell", text: "Lead turn pot multiway = mano hecha + protección, nunca draw — tell fuerte en pots 3-way." },
+  { id: 42, street: "Turn",    pos: "OOP", ctx: "Multiway", tag: "Línea",       text: "Check-fold segunda calle con equity decente multiway — fold demasiado temprano en spots de equity sucia." },
+  // TURN · IP · HU
+  { id: 43, street: "Turn",    pos: "IP",  ctx: "HU",       tag: "Sizing Tell", text: "Apuesta tercio IP en turn con nutz cuando llega carta de flush — sizing pequeño con nut flush = tell clásico." },
+  { id: 44, street: "Turn",    pos: "IP",  ctx: "HU",       tag: "Sizing Tell", text: "Bet pot IP en turn solo como bluff con aire — sizing invertido: grande = sin showdown value." },
+  { id: 45, street: "Turn",    pos: "IP",  ctx: "HU",       tag: "Frecuencia",  text: "Over-bet turn IP con manos de valor medio que no necesitan protección — miscalibración de sizing." },
+  { id: 46, street: "Turn",    pos: "IP",  ctx: "HU",       tag: "Línea",       text: "Check atrás turn IP con draws fuertes en tablero húmedo — pierde oportunidad de semi-bluff con fold equity." },
+  { id: 47, street: "Turn",    pos: "IP",  ctx: "HU",       tag: "Línea",       text: "Raise turn IP solo con full house o mejor — rango de raise ultra-nutted, cero semi-bluffs." },
+  { id: 48, street: "Turn",    pos: "IP",  ctx: "HU",       tag: "Frecuencia",  text: "No barrel turn IP cuando check atrás flop — limita barrels a solo manos que apostaron flop." },
+  // TURN · IP · Multiway
+  { id: 49, street: "Turn",    pos: "IP",  ctx: "Multiway", tag: "Frecuencia",  text: "Barrel turn IP multiway con % de bluff similar a HU — frecuencia de bluff no reducida." },
+  { id: 50, street: "Turn",    pos: "IP",  ctx: "Multiway", tag: "Sizing Tell", text: "Over-bet turn multiway = siempre valor — nunca over-bet como bluff multiway, patrón claro." },
+  // RIVER · OOP · HU
+  { id: 51, street: "River",   pos: "OOP", ctx: "HU",       tag: "Sizing Tell", text: "Lead river chico (1/3) OOP = valor medio buscando call — nunca bluff con sizing pequeño OOP river." },
+  { id: 52, street: "River",   pos: "OOP", ctx: "HU",       tag: "Sizing Tell", text: "Lead river pot OOP = nutz absoluto o aire — sin manos de valor medio en su rango de pot OOP river." },
+  { id: 53, street: "River",   pos: "OOP", ctx: "HU",       tag: "Sizing Tell", text: "Check-raise river OOP = nutz máximo — rango de c/r sin bluffs, frecuencia de bluff = 0." },
+  { id: 54, street: "River",   pos: "OOP", ctx: "HU",       tag: "Línea",       text: "Check-call river con manos de showdown mediocre que bloqueaban bien — call correcto pero lectura de rango incorrecta." },
+  { id: 55, street: "River",   pos: "OOP", ctx: "HU",       tag: "Frecuencia",  text: "Fold al bet IP en river con buena blocker equity — over-fold vs sizing medio." },
+  { id: 56, street: "River",   pos: "OOP", ctx: "HU",       tag: "Línea",       text: "Lead-fold river OOP al raise — lidera river sin manos que puedan call al raise." },
+  // RIVER · OOP · Multiway
+  { id: 57, street: "River",   pos: "OOP", ctx: "Multiway", tag: "Frecuencia",  text: "Bluff lead river multiway OOP — bluffs en river OOP multiway casi nunca son +EV." },
+  { id: 58, street: "River",   pos: "OOP", ctx: "Multiway", tag: "Sizing Tell", text: "Lead river pequeño multiway = valor thin — identifica rango de valor debilitado buscando calls." },
+  { id: 59, street: "River",   pos: "OOP", ctx: "Multiway", tag: "Línea",       text: "Check-call river multiway con mano media cuando hay acción entre IP players — call en frío incorrecto." },
+  // RIVER · IP · HU
+  { id: 60, street: "River",   pos: "IP",  ctx: "HU",       tag: "Sizing Tell", text: "Apuesta tercio IP en river con nutz — sizing pequeño = mano fuerte buscando call. Tell clásico PLO5." },
+  { id: 61, street: "River",   pos: "IP",  ctx: "HU",       tag: "Sizing Tell", text: "Bet pot IP en river solo como bluff — over-sizing = siempre bluff o siempre nutz, nada en el medio." },
+  { id: 62, street: "River",   pos: "IP",  ctx: "HU",       tag: "Sizing Tell", text: "Over-bet river IP con segunda mejor mano — sizing inconsistente vs rango OOP que puede tener nutz." },
+  { id: 63, street: "River",   pos: "IP",  ctx: "HU",       tag: "Sizing Tell", text: "Bet 2/3 IP en river indiscriminado — sizing fijo permite optimizar call thresholds fácilmente." },
+  { id: 64, street: "River",   pos: "IP",  ctx: "HU",       tag: "Línea",       text: "Check atrás river IP con manos de valor medio-alto cuando OOP lidera — deja valor enorme." },
+  { id: 65, street: "River",   pos: "IP",  ctx: "HU",       tag: "Línea",       text: "Call river raise IP con flush menor — call incorrecto vs c/r river OOP con rango ultra-nutted." },
+  { id: 66, street: "River",   pos: "IP",  ctx: "HU",       tag: "Frecuencia",  text: "Bluff catch demasiado alto IP en river — call range no calibrado al sizing y frecuencia de bluff OOP." },
+  { id: 67, street: "River",   pos: "IP",  ctx: "HU",       tag: "Frecuencia",  text: "Never bluff IP en river en spots donde OOP check-folds demasiado — deja fold equity sin explotar." },
+  // RIVER · IP · Multiway
+  { id: 68, street: "River",   pos: "IP",  ctx: "Multiway", tag: "Sizing Tell", text: "Bet chico river IP multiway con nutz — undersize de valor, puede extraer mucho más." },
+  { id: 69, street: "River",   pos: "IP",  ctx: "Multiway", tag: "Frecuencia",  text: "Bluff river IP multiway con 2+ oponentes activos — frecuencia de bluff demasiado alta." },
+  { id: 70, street: "River",   pos: "IP",  ctx: "Multiway", tag: "Línea",       text: "Call raise river multiway con flush no-nutz — rango de raise cargado de nutz." },
+  // GENERALES
+  { id: 71, street: "General", pos: "General", ctx: "General", tag: "Tendencia", text: "Rango de sizing invertido global: grande con fuertes, chico con debilidad — tell explotable en toda mano." },
+  { id: 72, street: "General", pos: "General", ctx: "General", tag: "Tendencia", text: "Nunca barrel más de dos calles como bluff — check-fold en tercera calle siempre." },
+  { id: 73, street: "General", pos: "General", ctx: "General", tag: "Tendencia", text: "Rango de c/r ultra-nutted en cualquier calle — nunca semi-bluff con c/r, siempre mano hecha." },
+  { id: 74, street: "General", pos: "General", ctx: "General", tag: "Tendencia", text: "Pasivo con draws fuertes en cualquier posición — llama en vez de levantar con wrap + flush draw." },
+  { id: 75, street: "General", pos: "General", ctx: "General", tag: "Tendencia", text: "Over-fold a raises en cualquier calle — fold equity demasiado alta, exploitable con raise amplio." },
+  { id: 76, street: "General", pos: "General", ctx: "General", tag: "Tendencia", text: "Stack-off range demasiado estrecho — solo all-in con nutz absoluto, abandona equity semi-nutted." },
+  { id: 77, street: "General", pos: "General", ctx: "General", tag: "Tendencia", text: "Stack-off range demasiado amplio — llega a all-in con manos mediocres, sobreestima equity multiway." },
+  { id: 78, street: "General", pos: "General", ctx: "General", tag: "Tendencia", text: "Tilt-tell sizing: apuestas anormalmente grandes después de perder un pot grande." },
+  { id: 79, street: "General", pos: "General", ctx: "General", tag: "Tendencia", text: "Speed tell: decisión rápida = mano hecha; tiempo largo = draw o decisión marginal." },
+  { id: 80, street: "General", pos: "General", ctx: "General", tag: "Tendencia", text: "Bet sizing que nunca varía por calle — mismo 1/2 pot en flop, turn y river." },
+  { id: 81, street: "General", pos: "General", ctx: "General", tag: "Tendencia", text: "No ajusta estrategia a profundidad de stack — juega igual con 40bb que con 150bb." },
+  { id: 82, street: "General", pos: "General", ctx: "General", tag: "Tendencia", text: "Sobrevalora flush menor en tableros apareados — call/raise con flush bajo cuando full house es posible." },
+  { id: 83, street: "General", pos: "General", ctx: "General", tag: "Tendencia", text: "Rango de 3-bet lineal puro — solo llama con manos medias, solo 3-bet con premium, nunca 3-bet bluff." },
+  { id: 84, street: "General", pos: "General", ctx: "General", tag: "Tendencia", text: "Equity sucia no valorada — fold draws con equity alta pero sin nut-outs, sobrevalora equity pura." },
+  { id: 85, street: "General", pos: "General", ctx: "General", tag: "Tendencia", text: "No protege rango OOP — apuesta solo nutz OOP, check con todo lo demás: rango de apuesta ultra-polarizado." },
+];
+
+export const TAG_COLORS = {
+  "Sizing Tell": { accent: "#e94560" },
+  "Frecuencia":  { accent: "#00b4d8" },
+  "Línea":       { accent: "#9b5de5" },
+  "Rango":       { accent: "#38b000" },
+  "Tendencia":   { accent: "#fb8500" },
+};
